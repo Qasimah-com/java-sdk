@@ -56,7 +56,7 @@ Then depend on it as usual. Maven reads `~/.m2` without further configuration:
 ```xml
 <dependency>
   <groupId>com.qasimha</groupId>
-  <artifactId>qasimha-sdk</artifactId>
+  <artifactId>sdk</artifactId>
   <version>0.1.0</version>
 </dependency>
 ```
@@ -65,12 +65,12 @@ Gradle needs `mavenLocal()` in its repositories:
 
 ```kotlin
 repositories {
-    mavenLocal()      // the locally installed qasimha-sdk; remove once it is on Maven Central
+    mavenLocal()      // the locally installed com.qasimha:sdk; remove once it is on Maven Central
     mavenCentral()    // Jackson
 }
 
 dependencies {
-    implementation("com.qasimha:qasimha-sdk:0.1.0")
+    implementation("com.qasimha:sdk:0.1.0")
 }
 ```
 

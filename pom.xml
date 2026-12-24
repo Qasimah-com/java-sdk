@@ -12,7 +12,7 @@
   <name>Qasimha SDK for Java</name>
   <description>Server-side Java client for the Qasimha merchant API: checkout sessions, orders, payment links, settlements and webhook verification.</description>
   <inceptionYear>2026</inceptionYear>
-
+  <url>https://github.com/Qasimah-com/java-sdk</url>
   <licenses>
     <license>
       <name>MIT License</name>
@@ -28,6 +28,13 @@
       <organization>Qasimha</organization>
     </developer>
   </developers>
+
+ <scm>
+    <connection>scm:git:git://github.com/Qasimah-com/java-sdk.git</connection>
+    <developerConnection>scm:git:ssh://github.com:Qasimah-com/java-sdk.git</developerConnection>
+    <url>https://github.com/Qasimah-com/java-sdk/tree/main</url>
+    <tag>HEAD</tag>
+  </scm>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -165,6 +172,18 @@
       <id>release</id>
       <build>
         <plugins>
+        <!-- Central Publishing Plugin -->
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>0.9.0</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <publishingServerId>central</publishingServerId>
+                    <autoPublish>true</autoPublish>
+                    <waitUntil>published</waitUntil>
+                </configuration>
+            </plugin>
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-gpg-plugin</artifactId>
@@ -178,6 +197,14 @@
                 </goals>
               </execution>
             </executions>
+            <configuration>
+              <passphraseServerId>gpg.passphrase</passphraseServerId>
+                <gpgArguments>
+                    <arg>--pinentry-mode</arg>
+                    <arg>loopback</arg>
+                </gpgArguments>
+                <executable>gpg</executable>
+            </configuration>
           </plugin>
         </plugins>
       </build>
